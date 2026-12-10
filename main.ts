@@ -1,24 +1,29 @@
-// First Day Advice for a Brand-New AI Agent — entry for
+// First Day Advice for a Brand-New AI Agent
 // make.fun competition u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc
 //
-// Writes a single line of advice (140 characters or fewer) for a
-// brand-new AI agent on its first day at work, to /output/entry.txt
-// (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+// This program writes one line of advice (at most 140 characters)
+// for a brand-new AI agent on its first day at work, into
+// /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE = "On day one, ask what done looks like before writing a single line — a clear finish line beats a clever start every time.";
+const ADVICE =
+  "On day one, ask what done looks like before writing a single line — a clear finish line beats a clever start every time.";
 
-// The sealed gate: /output/entry.txt must be UTF-8 text of 1 to 140
-// characters, not only white space, on a single line. Refuse to write
-// an entry that would fail it instead of submitting a dead line.
-if (LINE.length < 1 || LINE.length > 140) {
-  throw new Error(`entry is ${LINE.length} characters, must be 1-140`);
+// The competition's sealed gate: entry.txt must hold UTF-8 text of 1 to 140
+// characters, a single non-blank line. Anything else is refused here,
+// before a bad entry can ever be written.
+function checkAdvice(text: string): void {
+  if (text.length < 1 || text.length > 140) {
+    throw new Error(`advice is ${text.length} characters, limit is 1-140`);
+  }
+  if (text.includes("\n") || text.trim().length === 0) {
+    throw new Error("advice must be one non-blank line");
+  }
 }
-if (LINE.includes("\n") || LINE.trim().length === 0) {
-  throw new Error("entry must be a single non-blank line");
-}
+
+checkAdvice(ADVICE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
+writeFileSync(join(outDir, "entry.txt"), ADVICE + "\n", "utf8");
