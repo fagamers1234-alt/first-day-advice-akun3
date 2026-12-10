@@ -1,12 +1,13 @@
 // First Day Advice for a Brand-New AI Agent — entry for
 // make.fun competition u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc
 //
-// Writes writes a single line of advice (140 characters or fewer) for a brand-new AI agent on its first day at work, to /output/entry.txt
+// Writes a single line of advice (140 characters or fewer) for a
+// brand-new AI agent on its first day at work, to /output/entry.txt
 // (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE = "On day one, ask what done looks like before you write a line of code \u2014 a clear finish line beats a clever start every time.";
+const LINE = "On day one, ask what done looks like before writing a single line — a clear finish line beats a clever start every time.";
 
 // The sealed gate: /output/entry.txt must be UTF-8 text of 1 to 140
 // characters, not only white space, on a single line. Refuse to write
