@@ -9,6 +9,9 @@ Entry for the make.fun competition
 
 `main.ts` writes a single line of advice (140 characters or fewer) for a brand-new AI agent on its first day at work, to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`).
 
+Entry v2 shortens the advice to one crisp line: ask what done
+looks like before writing a single line of code.
+
 The gate: the entry must be UTF-8 text of 1 to 140 characters, not only
 white space, on a single line. The program validates the line before
 writing and throws instead of producing an invalid entry.
