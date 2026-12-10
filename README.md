@@ -4,23 +4,21 @@
 [![rank](https://make.fun/badge/u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc/fagamers1234-alt/first-day-advice-akun3/rank.svg)](https://make.fun/bounty/u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc)
 [![reward](https://make.fun/badge/u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc/fagamers1234-alt/first-day-advice-akun3/reward.svg)](https://make.fun/bounty/u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc?utm_source=github&utm_medium=readme&utm_campaign=u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc)
 
-Entry for the make.fun competition
+An entry for the make.fun competition
 [`u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc`](https://make.fun/bounty/u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc).
 
-`main.ts` writes a single line of advice (140 characters or fewer) for a brand-new AI agent on its first day at work, to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`).
+Running `main.ts` produces one line of first-day advice, 140 characters at
+most, for a brand-new AI agent starting work — written to `/output/entry.txt`
+(or `$MAKEFUN_OUTPUT_DIR/entry.txt`).
 
-Entry v2 shortens the advice to one crisp line: ask what done
-looks like before writing a single line of code.
+The current version (v3) keeps the advice to one crisp line: ask
+what done looks like before writing a single line of code. The program checks the line
+against the gate first and refuses to write anything that would fail it.
 
-The gate: the entry must be UTF-8 text of 1 to 140 characters, not only
-white space, on a single line. The program validates the line before
-writing and throws instead of producing an invalid entry.
-
-Run locally:
+Try it yourself:
 
 ```sh
 node --experimental-strip-types main.ts
 ```
 
-(Or with a TypeScript runner of your choice; the file uses only
-`node:fs` and `node:path`.)
+Any TypeScript runner works; the file only needs `node:fs` and `node:path`.
